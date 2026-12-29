@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>sklearn.kernel</keyword>
+  <short_description>Noyau écrit en Nelson pour une SVM.</short_description>
+  <syntax>
+    <syntax_item>k = sklearn.kernel(@(X, Y) gram)</syntax_item>
+  </syntax>
+  <param_input>
+    <param_input_item>
+      <param_name>@(X, Y) gram</param_name>
+      <param_description>fonction Nelson qui renvoie la matrice noyau (n_jobs = 1 seulement).</param_description>
+    </param_input_item>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>k</param_name>
+      <param_description>valeur à passer dans l'argument 'kernel'.</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>sklearn.kernel</b> permet de passer une fonction Nelson @(X, Y) comme noyau à un SVC ou un SVR.</p>
+    <p>scikit-learn appelle cette fonction pendant l'apprentissage et la prédiction. Sur de grandes données, un noyau précalculé est plus rapide.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[m = sklearn.svm.SVC('kernel', sklearn.kernel(@(X, Y) X * Y'))]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}scorer">sklearn.scorer</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}functiontransformer">sklearn.functiontransformer</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>version initiale</history_description>
+    </history_item>
+  </history>
+  <authors><author_item>Allan CORNET</author_item></authors>
+</xmldoc>

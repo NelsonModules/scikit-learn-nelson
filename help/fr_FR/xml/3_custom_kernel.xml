@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>Noyaux personnalisés</keyword>
+  <short_description>Utiliser son propre noyau avec une SVM.</short_description>
+  <description>
+    <p>Un noyau écrit en Nelson s'utilise de deux façons. Avec l'option <b>precomputed</b>, vous calculez la matrice noyau dans Nelson et vous la passez au modèle. Avec <b>sklearn.kernel</b>, scikit-learn appelle votre fonction.</p>
+    <p>Avec <b>kernel = 'precomputed'</b>, la matrice est carrée à l'apprentissage et rectangulaire à la prédiction :</p>
+    <ul>
+      <li>apprentissage : <b>K_train(i, j) = k(Xtrain(i,:), Xtrain(j,:))</b>, de taille n_train x n_train ;</li>
+      <li>prédiction : <b>K_test(i, j) = k(Xtest(i,:), Xtrain(j,:))</b>, de taille n_test x n_train.</li>
+    </ul>
+    <p>L'exemple calcule un noyau RBF <b>k(a, b) = exp(-gamma * ||a - b||^2)</b> et permet de le comparer au noyau RBF de scikit-learn.</p>
+    <p>L'autre méthode s'écrit <b>sklearn.svm.SVC('kernel', sklearn.kernel(@(X, Y) gram))</b>. Elle est plus lente, car scikit-learn appelle Nelson à chaque évaluation. Préférez la matrice précalculée sur de grandes données.</p>
+    <p>Voir aussi <b>sklearn.scorer</b> et <b>sklearn.functiontransformer</b> pour écrire une fonction de score ou une transformation en Nelson.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description>Noyau RBF calculé dans Nelson</example_item_description>
+      <example_item_data><![CDATA[d = sklearn.datasets.load_iris();
+[Xtr, Xte, ytr, yte] = sklearn.model_selection.train_test_split(d.data, d.target, 'test_size', 0.3, 'random_state', 0);
+gamma = 0.5;
+gram = @(A, B) exp(-gamma * max(sum(A .^ 2, 2) + (sum(B .^ 2, 2)') - 2 * (A * B'), 0));
+model = sklearn.svm.SVC('kernel', 'precomputed');
+fit(model, gram(Xtr, Xtr), ytr);
+yhat = predict(model, gram(Xte, Xtr));
+accuracy = sklearn.metrics.accuracy_score(yte, yhat)]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}Estimator">sklearn.Estimator</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}Limites de scikit-learn">limites</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>version initiale</history_description>
+    </history_item>
+  </history>
+  <authors>
+    <author_item>Allan CORNET</author_item>
+  </authors>
+</xmldoc>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>sklearn.capture</keyword>
+  <short_description>Call a scikit-learn function and capture its printed text.</short_description>
+  <syntax>
+    <syntax_item>text = sklearn.capture(functionPath, ...)</syntax_item>
+  </syntax>
+  <param_input>
+    <param_input_item>
+      <param_name>functionPath</param_name>
+      <param_description>the full dotted path of the function.</param_description>
+    </param_input_item>
+    <param_input_item>
+      <param_name>...</param_name>
+      <param_description>arguments forwarded to the function.</param_description>
+    </param_input_item>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>text</param_name>
+      <param_description>the text the function printed to standard output.</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>sklearn.capture</b> runs a scikit-learn function that prints to standard output (for example <b>classification_report</b>) and returns the printed text as a character vector.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[% rep = sklearn.capture('sklearn.metrics.classification_report', ytrue, ypred)]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}call">sklearn.call</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>initial version</history_description>
+    </history_item>
+  </history>
+  <authors><author_item>Allan CORNET</author_item></authors>
+</xmldoc>

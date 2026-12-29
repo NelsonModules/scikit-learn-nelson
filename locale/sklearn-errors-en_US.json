@@ -1,0 +1,7 @@
+{
+  "sklearn:InvalidArgumentArgumentSklearnEstimator": "Argument must be a sklearn.Estimator.",
+  "sklearn:InvalidArgumentEstimatorPathPythonObject": "An estimator path or Python object is required.",
+  "sklearn:InvalidArgumentFirstArgumentSklearnEstimator": "First argument must be a sklearn.Estimator.",
+  "sklearn:InvalidArgumentKindAllEstimatorsFunctions": "kind must be 'all', 'estimators' or 'functions'.",
+  "sklearn:InvalidArgumentNoExtraArgumentsAllowed": "No extra arguments allowed when wrapping a Python object."
+}

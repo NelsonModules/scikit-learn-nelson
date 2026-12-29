@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>Custom kernels</keyword>
+  <short_description>Use a kernel computed in Nelson with a support vector machine.</short_description>
+  <description>
+    <p>A kernel written in Nelson can be used in two ways: with the
+    <b>precomputed</b> option, where you compute the kernel (Gram) matrix in Nelson
+    and pass it to the estimator, or as a callback with <b>sklearn.kernel</b>. The
+    precomputed matrix is described first.</p>
+    <p>With <b>kernel = 'precomputed'</b>, a support vector machine expects a
+    square Gram matrix at training time and a rectangular one at prediction
+    time:</p>
+    <ul>
+      <li>train on <b>K_train(i, j) = k(Xtrain(i,:), Xtrain(j,:))</b>, of size
+      n_train by n_train;</li>
+      <li>predict on <b>K_test(i, j) = k(Xtest(i,:), Xtrain(j,:))</b>, of size
+      n_test by n_train.</li>
+    </ul>
+    <p>The example below builds an RBF kernel
+    <b>k(a, b) = exp(-gamma * ||a - b||^2)</b> with matrix operations and checks
+    it against the built-in RBF kernel.</p>
+    <p>A kernel can also be passed as a Nelson callback with
+    <b>sklearn.svm.SVC('kernel', sklearn.kernel(@(X, Y) gram))</b>, but it is
+    called back for every evaluation (single-threaded, slower); the precomputed
+    matrix is preferred for large problems. This pattern covers any kernel you
+    can express in Nelson. A custom scorer or transformer written in Nelson is
+    also supported through <b>sklearn.scorer</b> and
+    <b>sklearn.functiontransformer</b> (single-threaded). See
+    <b>sklearn.limitations</b>.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description>RBF kernel computed in Nelson</example_item_description>
+      <example_item_data><![CDATA[d = sklearn.datasets.load_iris();
+[Xtr, Xte, ytr, yte] = sklearn.model_selection.train_test_split(d.data, d.target, 'test_size', 0.3, 'random_state', 0);
+gamma = 0.5;
+gram = @(A, B) exp(-gamma * max(sum(A .^ 2, 2) + (sum(B .^ 2, 2)') - 2 * (A * B'), 0));
+model = sklearn.svm.SVC('kernel', 'precomputed');
+fit(model, gram(Xtr, Xtr), ytr);
+yhat = predict(model, gram(Xte, Xtr));
+accuracy = sklearn.metrics.accuracy_score(yte, yhat)]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}Estimator">sklearn.Estimator</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}scikit-learn limitations">limitations</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>initial version</history_description>
+    </history_item>
+  </history>
+  <authors>
+    <author_item>Allan CORNET</author_item>
+  </authors>
+</xmldoc>

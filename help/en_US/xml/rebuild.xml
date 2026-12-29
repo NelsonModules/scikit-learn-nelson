@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>sklearn.rebuild</keyword>
+  <short_description>Regenerate the wrappers for the installed scikit-learn.</short_description>
+  <syntax>
+    <syntax_item>sklearn.rebuild()</syntax_item>
+  </syntax>
+  <param_input>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>none</param_name>
+      <param_description>regenerates the estimator and function wrappers on disk.</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>sklearn.rebuild</b> regenerates the wrappers against the scikit-learn currently installed in the Python environment. Use it after upgrading scikit-learn, or on a distributed package whose wrappers were generated for another version. Run <b>clear classes</b> afterwards to pick up new estimators.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[sklearn.rebuild()]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}info">sklearn.info</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}install">sklearn.install</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>initial version</history_description>
+    </history_item>
+  </history>
+  <authors><author_item>Allan CORNET</author_item></authors>
+</xmldoc>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>sklearn.cvtable</keyword>
+  <short_description>Cross-validation results of a search as a table.</short_description>
+  <syntax>
+    <syntax_item>T = sklearn.cvtable(search)</syntax_item>
+  </syntax>
+  <param_input>
+    <param_input_item>
+      <param_name>search</param_name>
+      <param_description>a fitted GridSearchCV or RandomizedSearchCV estimator.</param_description>
+    </param_input_item>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>T</param_name>
+      <param_description>a Nelson table of the cv_results_, sorted by rank.</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>sklearn.cvtable</b> returns the cross-validation results of a fitted search estimator as a Nelson table (one row per parameter combination), sorted by rank.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[T = sklearn.cvtable(search)]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}scorer">sklearn.scorer</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>initial version</history_description>
+    </history_item>
+  </history>
+  <authors><author_item>Allan CORNET</author_item></authors>
+</xmldoc>

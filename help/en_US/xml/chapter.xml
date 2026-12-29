@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <module_name>sklearn</module_name>
+  <chapter>scikit-learn</chapter>
+  <chapter_description>
+    <p>The <b>scikit-learn</b> toolbox brings machine learning to Nelson through
+    the Python engine, with a simple Nelson interface.</p>
+    <p>Estimators are created with generated wrappers that mirror the
+    scikit-learn API, for example <b>sklearn.linear_model.Ridge('alpha', 0.5)</b>
+    or <b>sklearn.svm.SVC('C', 1, 'kernel', 'rbf')</b>. They are trained with
+    <b>fit(model, X, y)</b> and used with <b>predict(model, X)</b>,
+    <b>transform(model, X)</b>, <b>score(model, X, y)</b> and the other estimator
+    methods. Fitted attributes are read with dot access
+    (<b>model.coef_</b>, <b>model.labels_</b>) and hyper-parameters are set with
+    dot assignment (<b>model.alpha = 0.5</b>).</p>
+    <p>Module-level functions (metrics, datasets, model selection,
+    preprocessing helpers, ...) are called through generated wrappers such as
+    <b>sklearn.metrics.accuracy_score(ytrue, ypred)</b> and
+    <b>sklearn.model_selection.train_test_split(X, y, 'test_size', 0.3)</b>.</p>
+    <p>Data is exchanged with a column-oriented convention: matrices keep their
+    shape, vectors come back as columns, integer-valued hyper-parameters are
+    passed as Python integers, empty <b>[]</b> maps to <b>None</b>, dictionaries
+    map to structs and lists of names map to string arrays.</p>
+  </chapter_description>
+</xmldoc>

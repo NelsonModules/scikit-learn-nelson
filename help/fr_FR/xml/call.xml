@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>sklearn.call</keyword>
+  <short_description>Appelle une fonction de scikit-learn.</short_description>
+  <syntax>
+    <syntax_item>result = sklearn.call(functionPath, ...)</syntax_item>
+    <syntax_item>[a, b, ...] = sklearn.call(functionPath, ...)</syntax_item>
+  </syntax>
+  <param_input>
+    <param_input_item>
+      <param_name>functionPath</param_name>
+      <param_description>nom complet de la fonction, par exemple 'sklearn.metrics.f1_score'.</param_description>
+    </param_input_item>
+    <param_input_item>
+      <param_name>...</param_name>
+      <param_description>arguments de la fonction : valeurs, puis paires nom/valeur.</param_description>
+    </param_input_item>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>result</param_name>
+      <param_description>résultat converti en valeur Nelson. La fonction peut avoir plusieurs sorties.</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>sklearn.call</b> appelle une fonction de scikit-learn à partir de son nom complet et convertit le résultat en valeur Nelson.</p>
+    <p>Certaines fonctions renvoient plusieurs valeurs, comme <b>train_test_split</b> ou <b>make_blobs</b>. Demandez alors plusieurs sorties.</p>
+    <p>Les fonctions générées, comme <b>sklearn.metrics.accuracy_score</b>, utilisent <b>sklearn.call</b>.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[acc = sklearn.call('sklearn.metrics.accuracy_score', [1;0;1], [1;0;0])]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}capture">sklearn.capture</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}Estimator">sklearn.Estimator</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>version initiale</history_description>
+    </history_item>
+  </history>
+  <authors><author_item>Allan CORNET</author_item></authors>
+</xmldoc>

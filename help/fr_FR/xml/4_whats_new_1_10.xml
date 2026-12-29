@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>scikit-learn 1.10</keyword>
+  <short_description>Nouveautés et retraits avec scikit-learn 1.10.</short_description>
+  <syntax>
+    <syntax_item>model = sklearn.impute.IterativeImputer()</syntax_item>
+    <syntax_item>model = sklearn.ensemble.RandomForestClassifier('categorical_features', columns)</syntax_item>
+    <syntax_item>model = sklearn.linear_model.PoissonRegressor('l1_ratio', r)</syntax_item>
+  </syntax>
+  <param_input>
+    <param_input_item>
+      <param_name>columns</param_name>
+      <param_description>colonnes catégorielles : numéros à partir de 0, masque logique ou 'from_dtype'.</param_description>
+    </param_input_item>
+    <param_input_item>
+      <param_name>r</param_name>
+      <param_description>part de pénalité L1, entre 0 (L2) et 1 (L1).</param_description>
+    </param_input_item>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>model</param_name>
+      <param_description>un sklearn.Estimator.</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>IterativeImputer</b> n'est plus expérimental et a maintenant son wrapper.</p>
+    <p>Les arbres et les forêts traitent directement les variables catégorielles avec <b>categorical_features</b>.</p>
+    <p>Les régressions de Poisson, Gamma et Tweedie acceptent <b>l1_ratio</b>.</p>
+    <p><b>LogisticRegression</b> utilise <b>alpha</b> (égal à 1/C). Le paramètre <b>C</b> est obsolète.</p>
+    <p>scikit-learn a retiré <b>PassiveAggressiveClassifier</b> et <b>PassiveAggressiveRegressor</b>. Utilisez <b>SGDClassifier</b> ou <b>SGDRegressor</b>.</p>
+    <p>L'export ONNX demande <b>skl2onnx</b> 1.21.0 ou plus récent.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[model = sklearn.tree.DecisionTreeClassifier('categorical_features', 0);
+fit(model, [0; 1; 2; 3; 0; 1], [1; 0; 1; 0; 1; 0]);
+predict(model, [0; 1; 2])]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}Estimator">sklearn.Estimator</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>version initiale</history_description>
+    </history_item>
+  </history>
+  <authors><author_item>Allan CORNET</author_item></authors>
+</xmldoc>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>sklearn.doctor</keyword>
+  <short_description>Vérifie l'installation de la toolbox.</short_description>
+  <syntax>
+    <syntax_item>sklearn.doctor()</syntax_item>
+  </syntax>
+  <param_input>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>aucun</param_name>
+      <param_description>affiche l'environnement Python, les versions et l'état des wrappers.</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>sklearn.doctor</b> affiche le Python utilisé, les versions de scikit-learn, numpy et scipy et le nombre de wrappers.</p>
+    <p>Elle indique aussi si les wrappers correspondent à la version installée. Sinon, lancez sklearn.rebuild().</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[sklearn.doctor()]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}info">sklearn.info</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}rebuild">sklearn.rebuild</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>version initiale</history_description>
+    </history_item>
+  </history>
+  <authors><author_item>Allan CORNET</author_item></authors>
+</xmldoc>

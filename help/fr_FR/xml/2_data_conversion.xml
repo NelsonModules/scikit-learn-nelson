@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>Conversion des données</keyword>
+  <short_description>Conversion des données entre Nelson et scikit-learn.</short_description>
+  <description>
+    <p>Les données sont converties automatiquement. Les matrices gardent leur forme et les vecteurs reviennent en colonnes.</p>
+    <p><b>De Nelson vers scikit-learn.</b></p>
+    <table style="width:100%">
+      <tr><th>Valeur Nelson</th><th>scikit-learn / Python</th></tr>
+      <tr><td>matrice (m sur n)</td><td>tableau numpy 2-D de même forme</td></tr>
+      <tr><td>vecteur ligne ou colonne</td><td>tableau numpy 1-D (les données d'entrée X sont mises en 2-D)</td></tr>
+      <tr><td>scalaire double à valeur entière</td><td>int Python, par exemple pour n_clusters ou random_state. Exception : un 1 reste un flottant si la valeur par défaut du paramètre est un flottant. Écrivez int32(1) pour l'entier.</td></tr>
+      <tr><td>[] (vide)</td><td>None</td></tr>
+      <tr><td>logical</td><td>bool / tableau de booléens</td></tr>
+      <tr><td>tableau de chaînes ou cellstr</td><td>liste de str</td></tr>
+      <tr><td>struct</td><td>dict (par exemple une grille de paramètres de GridSearchCV)</td></tr>
+      <tr><td>matrice creuse</td><td>matrice creuse scipy (elle reste creuse)</td></tr>
+      <tr><td>table</td><td>DataFrame pandas (les variables deviennent des colonnes)</td></tr>
+      <tr><td>sklearn.Estimator</td><td>l'estimateur Python enveloppé</td></tr>
+    </table>
+    <p><b>De scikit-learn vers Nelson.</b></p>
+    <table style="width:100%">
+      <tr><th>scikit-learn / Python</th><th>Valeur Nelson</th></tr>
+      <tr><td>tableau numérique 2-D</td><td>matrice de même forme</td></tr>
+      <tr><td>tableau numérique 1-D</td><td>vecteur colonne</td></tr>
+      <tr><td>tableau de booléens</td><td>logical</td></tr>
+      <tr><td>None</td><td>[]</td></tr>
+      <tr><td>dict / Bunch</td><td>struct</td></tr>
+      <tr><td>liste de chaînes</td><td>tableau de chaînes (colonne)</td></tr>
+      <tr><td>liste de nombres</td><td>vecteur colonne double</td></tr>
+      <tr><td>matrice creuse scipy</td><td>matrice creuse Nelson</td></tr>
+      <tr><td>pandas DataFrame / Series</td><td>table (avec les noms de colonnes) via table(df)</td></tr>
+      <tr><td>objet estimateur</td><td>sklearn.Estimator</td></tr>
+    </table>
+    <p><b>Arguments.</b> Comme en Python, les fonctions reçoivent d'abord les valeurs, puis les paires nom/valeur. Par exemple : <b>sklearn.model_selection.train_test_split(X, y, 'test_size', 0.3, 'random_state', 0)</b>.</p>
+    <p><b>Indices.</b> Les indices renvoyés par <b>split</b> pour la validation croisée commencent à 1, comme dans Nelson.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[kf = sklearn.model_selection.KFold('n_splits', 3);
+folds = split(kf, (1:9)');
+firstTestIndices = folds(1).test]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}Estimator">sklearn.Estimator</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>version initiale</history_description>
+    </history_item>
+  </history>
+  <authors>
+    <author_item>Allan CORNET</author_item>
+  </authors>
+</xmldoc>

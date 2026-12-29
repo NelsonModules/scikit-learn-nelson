@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>sklearn.Estimator</keyword>
+  <short_description>Objet Nelson qui représente un modèle scikit-learn.</short_description>
+  <syntax>
+    <syntax_item>model = sklearn.Estimator(path)</syntax_item>
+    <syntax_item>model = sklearn.Estimator(path, name1, value1, ...)</syntax_item>
+    <syntax_item>model = sklearn.Estimator(pyObject)</syntax_item>
+  </syntax>
+  <param_input>
+    <param_input_item>
+      <param_name>path</param_name>
+      <param_description>nom complet de la classe, par exemple 'sklearn.linear_model.Ridge'.</param_description>
+    </param_input_item>
+    <param_input_item>
+      <param_name>name, value</param_name>
+      <param_description>paramètres du modèle, en paires nom/valeur.</param_description>
+    </param_input_item>
+    <param_input_item>
+      <param_name>pyObject</param_name>
+      <param_description>objet Python existant.</param_description>
+    </param_input_item>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>model</param_name>
+      <param_description>le modèle.</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>sklearn.Estimator</b> représente un modèle scikit-learn. Vous l'appelez rarement vous-même, car les fonctions comme <b>sklearn.linear_model.Ridge(...)</b> renvoient déjà cet objet.</p>
+    <p>Principales méthodes :</p>
+    <ul>
+      <li><b>fit(model, X, y)</b> ou <b>fit(model, X)</b> : entraîne le modèle.</li>
+      <li><b>predict</b>, <b>predict_proba</b>, <b>decision_function</b>, <b>transform</b>, <b>fit_transform</b>, <b>fit_predict</b>, <b>inverse_transform</b>, <b>score</b>, <b>score_samples</b> : méthodes de scikit-learn.</li>
+      <li><b>get_params(model)</b> et <b>set_params(model, name, value, ...)</b> : lisent et modifient les paramètres.</li>
+      <li><b>attributes(model)</b>, <b>methods(model)</b>, <b>isfitted(model)</b> : renseignent sur le modèle.</li>
+      <li><b>split(cvSplitter, X)</b> : découpage pour la validation croisée. Renvoie un tableau de struct avec les champs <b>train</b> et <b>test</b> (indices à partir de 1).</li>
+      <li><b>invoke(model, 'methodName', args...)</b> : appelle une autre méthode.</li>
+      <li><b>clone(model)</b> : copie non entraînée.</li>
+    </ul>
+    <p>Les résultats de l'apprentissage se lisent avec un point (<b>model.coef_</b>). Les paramètres se modifient de la même façon (<b>model.alpha = 0.5</b>).</p>
+    <p>Pour enregistrer un modèle, utilisez <b>save</b> et <b>load</b>, ou <b>sklearn.save</b> et <b>sklearn.load</b>.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[X = [1 2; 3 4; 5 6; 7 8];
+y = [1; 2; 3; 4];
+model = sklearn.linear_model.LinearRegression();
+fit(model, X, y);
+yhat = predict(model, [9 10])
+coefficients = model.coef_]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}call">sklearn.call</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}save">sklearn.save</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>version initiale</history_description>
+    </history_item>
+  </history>
+  <authors>
+    <author_item>Allan CORNET</author_item>
+  </authors>
+</xmldoc>

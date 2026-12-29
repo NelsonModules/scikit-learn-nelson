@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>scikit-learn limitations</keyword>
+  <short_description>Known limitations of the scikit-learn toolbox.</short_description>
+  <description>
+    <p>The toolbox drives scikit-learn through the Nelson Python engine. It is
+    not a native reimplementation, which sets a few limits.</p>
+    <p><b>Design.</b></p>
+    <ul>
+      <li>A Python environment with scikit-learn (numpy, scipy, joblib) is
+      required. Nothing runs without it.</li>
+      <li>Each call crosses the Nelson/Python boundary and copies its data. A
+      single fit or predict on a large array is fine; a loop of many small
+      calls is slow.</li>
+      <li>One Python interpreter per Nelson session. Concurrent use from
+      parallel Nelson workers is not supported. n_jobs is handled on the Python
+      side.</li>
+      <li>A Nelson function can be used as a scikit-learn callback (sklearn.scorer,
+      sklearn.functiontransformer) but only single-threaded (n_jobs = 1); you
+      still cannot define a full estimator in Nelson.</li>
+    </ul>
+    <p><b>Data conversion.</b></p>
+    <ul>
+      <li>Integer arrays come back as double.</li>
+      <li>A returned 1-D array becomes a column vector.</li>
+      <li>Arrays with more than two dimensions may not preserve their shape on
+      return.</li>
+      <li>A dict whose keys are not valid field names cannot become a struct.</li>
+      <li>pandas DataFrame in and out is supported when the Python engine
+      provides table(df); columns keep their names.</li>
+    </ul>
+    <p><b>Behaviour.</b></p>
+    <ul>
+      <li>Argument parsing splits positionals from name/value pairs using the
+      function signature; ambiguous signatures can be misread.</li>
+      <li>sklearn.Estimator is a handle: m2 = m shares the same object. Use
+      clone(m) for an independent copy. fit mutates in place.</li>
+      <li>A Python error is reported with its last traceback line.
+      NotFittedError and InvalidParameterError map to the sklearn:NotFitted and
+      sklearn:InvalidParameter identifiers; other errors use
+      sklearn:PythonError.</li>
+    </ul>
+    <p><b>Distribution.</b></p>
+    <ul>
+      <li>Wrappers are generated from the installed scikit-learn. A packaged
+      .nmz freezes them to the packager's version; a source install regenerates
+      them to match the local version.</li>
+      <li>Plotting and animation examples need the graphics module (Nelson GUI
+      or NelSon-adv-cli), not the minimal NelSon-cli.</li>
+    </ul>
+  </description>
+  <used_function />
+  <bibliography />
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}Estimator">sklearn.Estimator</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}info">sklearn.info</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>initial version</history_description>
+    </history_item>
+  </history>
+  <authors>
+    <author_item>Allan CORNET</author_item>
+  </authors>
+</xmldoc>

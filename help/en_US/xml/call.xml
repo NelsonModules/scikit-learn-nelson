@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>sklearn.call</keyword>
+  <short_description>Call a scikit-learn module-level function.</short_description>
+  <syntax>
+    <syntax_item>result = sklearn.call(functionPath, ...)</syntax_item>
+    <syntax_item>[a, b, ...] = sklearn.call(functionPath, ...)</syntax_item>
+  </syntax>
+  <param_input>
+    <param_input_item>
+      <param_name>functionPath</param_name>
+      <param_description>the full dotted path of the function, e.g. 'sklearn.metrics.f1_score'.</param_description>
+    </param_input_item>
+    <param_input_item>
+      <param_name>...</param_name>
+      <param_description>positional arguments and name/value pairs forwarded to the function.</param_description>
+    </param_input_item>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>result</param_name>
+      <param_description>the converted result. Multiple outputs are supported (tuples are spread).</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>sklearn.call</b> invokes any scikit-learn module-level function by its dotted path and converts the result to a Nelson value. Functions that return several values (such as <b>train_test_split</b> or <b>make_blobs</b>) fill several outputs. The generated function wrappers (e.g. <b>sklearn.metrics.accuracy_score</b>) forward here.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[acc = sklearn.call('sklearn.metrics.accuracy_score', [1;0;1], [1;0;0])]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}capture">sklearn.capture</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}Estimator">sklearn.Estimator</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>initial version</history_description>
+    </history_item>
+  </history>
+  <authors><author_item>Allan CORNET</author_item></authors>
+</xmldoc>

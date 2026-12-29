@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>Premiers pas avec scikit-learn</keyword>
+  <short_description>Un premier exemple d'apprentissage automatique.</short_description>
+  <description>
+    <p>La toolbox <b>scikit-learn</b> a besoin de Python avec scikit-learn.</p>
+    <p><b>sklearn.isavailable()</b> renvoie vrai si tout est prêt. <b>sklearn.install()</b> installe scikit-learn avec pip dans le Python choisi avec <b>pyenv</b>.</p>
+    <p>L'exemple ci-dessous fait une classification complète : charger les données, les séparer, entraîner un modèle puis le tester.</p>
+    <p>Chaque modèle se crée avec une fonction qui porte le nom de la classe scikit-learn. Il s'entraîne avec <b>fit</b> et prédit avec <b>predict</b>. Les métriques et les jeux de données sont des fonctions.</p>
+    <p>Les résultats de l'apprentissage se lisent avec un point : <b>model.coef_</b>, <b>model.classes_</b> ou <b>model.feature_importances_</b>. Les paramètres se modifient par affectation (<b>model.C = 10</b>) ou avec <b>set_params(model, 'C', 10)</b>.</p>
+    <p>La page <b>sklearn.Estimator</b> décrit toutes les méthodes.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description>Classification des iris</example_item_description>
+      <example_item_data><![CDATA[d = sklearn.datasets.load_iris();
+[Xtr, Xte, ytr, yte] = sklearn.model_selection.train_test_split(d.data, d.target, 'test_size', 0.3, 'random_state', 0);
+model = sklearn.svm.SVC('C', 1, 'kernel', 'rbf');
+fit(model, Xtr, ytr);
+yhat = predict(model, Xte);
+accuracy = sklearn.metrics.accuracy_score(yte, yhat)]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}Estimator">sklearn.Estimator</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}isavailable">sklearn.isavailable</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>version initiale</history_description>
+    </history_item>
+  </history>
+  <authors>
+    <author_item>Allan CORNET</author_item>
+  </authors>
+</xmldoc>

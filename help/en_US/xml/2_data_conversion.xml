@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>Data conversion</keyword>
+  <short_description>How data is exchanged between Nelson and scikit-learn.</short_description>
+  <description>
+    <p>The toolbox converts data with a column-oriented convention so that
+    Nelson code stays natural.</p>
+    <p><b>Nelson to scikit-learn.</b></p>
+    <table style="width:100%">
+      <tr><th>Nelson value</th><th>scikit-learn / Python</th></tr>
+      <tr><td>matrix (m-by-n)</td><td>2-D numpy array with the same shape</td></tr>
+      <tr><td>row or column vector</td><td>1-D numpy array (feature matrices are promoted to 2-D)</td></tr>
+      <tr><td>integer-valued scalar double</td><td>Python int (so n_clusters, random_state, ... are accepted); a 1 stays a float when the parameter default is a float (use int32(1) for the integer)</td></tr>
+      <tr><td>[] (empty)</td><td>None</td></tr>
+      <tr><td>logical</td><td>bool / boolean array</td></tr>
+      <tr><td>string array or cellstr</td><td>list of str</td></tr>
+      <tr><td>struct</td><td>dict (e.g. a GridSearchCV parameter grid)</td></tr>
+      <tr><td>sparse matrix</td><td>scipy sparse matrix (kept sparse, not densified)</td></tr>
+      <tr><td>table</td><td>pandas DataFrame (variable names -> columns)</td></tr>
+      <tr><td>sklearn.Estimator</td><td>the wrapped Python estimator</td></tr>
+    </table>
+    <p><b>scikit-learn to Nelson.</b></p>
+    <table style="width:100%">
+      <tr><th>scikit-learn / Python</th><th>Nelson value</th></tr>
+      <tr><td>2-D numeric array</td><td>matrix with the same shape</td></tr>
+      <tr><td>1-D numeric array</td><td>column vector</td></tr>
+      <tr><td>boolean array</td><td>logical</td></tr>
+      <tr><td>None</td><td>[]</td></tr>
+      <tr><td>dict / Bunch</td><td>struct</td></tr>
+      <tr><td>list of strings</td><td>string array (column)</td></tr>
+      <tr><td>list of numbers</td><td>double column vector</td></tr>
+      <tr><td>scipy sparse matrix</td><td>Nelson sparse matrix</td></tr>
+      <tr><td>pandas DataFrame / Series</td><td>table (with column names) via table(df)</td></tr>
+      <tr><td>estimator object</td><td>sklearn.Estimator</td></tr>
+    </table>
+    <p><b>Arguments.</b> Function and constructor arguments are read as leading
+    positional values followed by name/value pairs, exactly like scikit-learn's
+    own signatures. For example
+    <b>sklearn.model_selection.train_test_split(X, y, 'test_size', 0.3,
+    'random_state', 0)</b>.</p>
+    <p><b>Indices.</b> Index sets returned by cross-validation splitters
+    (<b>split</b>) are 1-based, ready to index Nelson arrays.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[kf = sklearn.model_selection.KFold('n_splits', 3);
+folds = split(kf, (1:9)');
+firstTestIndices = folds(1).test]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}Estimator">sklearn.Estimator</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>initial version</history_description>
+    </history_item>
+  </history>
+  <authors>
+    <author_item>Allan CORNET</author_item>
+  </authors>
+</xmldoc>

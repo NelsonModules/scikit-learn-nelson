@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>sklearn.catalog</keyword>
+  <short_description>Liste les estimateurs et les fonctions disponibles.</short_description>
+  <syntax>
+    <syntax_item>names = sklearn.catalog()</syntax_item>
+    <syntax_item>names = sklearn.catalog(pattern)</syntax_item>
+    <syntax_item>names = sklearn.catalog(pattern, kind)</syntax_item>
+  </syntax>
+  <param_input>
+    <param_input_item>
+      <param_name>pattern</param_name>
+      <param_description>texte facultatif à rechercher dans les noms, sans tenir compte de la casse.</param_description>
+    </param_input_item>
+    <param_input_item>
+      <param_name>kind</param_name>
+      <param_description>'all' (par défaut), 'estimators' ou 'functions'.</param_description>
+    </param_input_item>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>names</param_name>
+      <param_description>noms complets trouvés, triés.</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>sklearn.catalog</b> renvoie les noms complets des estimateurs et des fonctions. Vous pouvez filtrer par texte et par type.</p>
+    <p>Exemples : <b>sklearn.catalog('Forest')</b> ou <b>sklearn.catalog('roc', 'functions')</b>.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[sklearn.catalog('Ridge')]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}info">sklearn.info</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}Estimator">sklearn.Estimator</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>version initiale</history_description>
+    </history_item>
+  </history>
+  <authors><author_item>Allan CORNET</author_item></authors>
+</xmldoc>

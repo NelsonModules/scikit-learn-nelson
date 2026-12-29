@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>fr_FR</language>
+  <keyword>Limites de scikit-learn</keyword>
+  <short_description>Limites de la toolbox.</short_description>
+  <description>
+    <p>La toolbox utilise scikit-learn à travers le moteur Python de Nelson. Elle ne le réécrit pas en Nelson, ce qui impose des limites.</p>
+    <p><b>Fonctionnement.</b></p>
+    <ul>
+      <li>Python avec scikit-learn (numpy, scipy, joblib) est obligatoire.</li>
+      <li>Chaque appel copie les données entre Nelson et Python. Un appel sur un grand tableau est efficace, beaucoup de petits appels sont lents.</li>
+      <li>Il y a un seul interpréteur Python par session Nelson. Les workers parallèles de Nelson ne sont pas pris en charge. n_jobs est géré par Python.</li>
+      <li>Une fonction Nelson peut servir de score ou de transformation (n_jobs = 1), mais on ne peut pas écrire un modèle complet en Nelson.</li>
+    </ul>
+    <p><b>Conversion des données.</b></p>
+    <ul>
+      <li>Les tableaux d'entiers reviennent en double.</li>
+      <li>Un tableau à une dimension devient un vecteur colonne.</li>
+      <li>Au retour, les tableaux de plus de deux dimensions peuvent changer de forme.</li>
+      <li>Un dictionnaire ne devient une struct que si ses clés sont des noms de champs valides.</li>
+      <li>Les DataFrame pandas sont acceptés si le moteur Python fournit table(df). Les noms de colonnes sont conservés.</li>
+    </ul>
+    <p><b>Comportement.</b></p>
+    <ul>
+      <li>La toolbox distingue les valeurs des paires nom/valeur d'après la signature de la fonction. Une signature ambiguë peut être mal interprétée.</li>
+      <li>Un modèle est un handle : après m2 = m, les deux variables désignent le même objet. Utilisez clone(m) pour une copie. fit modifie le modèle.</li>
+      <li>Les erreurs Python affichent la dernière ligne de la trace. NotFittedError donne sklearn:NotFitted, InvalidParameterError donne sklearn:InvalidParameter, les autres donnent sklearn:PythonError.</li>
+    </ul>
+    <p><b>Distribution.</b></p>
+    <ul>
+      <li>Les wrappers dépendent de la version de scikit-learn. Un paquet .nmz garde la version utilisée pour le construire. Une installation depuis les sources utilise la version locale.</li>
+      <li>Les exemples avec des tracés demandent l'interface graphique de Nelson ou NelSon-adv-cli.</li>
+    </ul>
+  </description>
+  <used_function />
+  <bibliography />
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}Estimator">sklearn.Estimator</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}info">sklearn.info</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>version initiale</history_description>
+    </history_item>
+  </history>
+  <authors>
+    <author_item>Allan CORNET</author_item>
+  </authors>
+</xmldoc>

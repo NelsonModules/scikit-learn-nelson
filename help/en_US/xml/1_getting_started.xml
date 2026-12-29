@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>Getting started with scikit-learn</keyword>
+  <short_description>A first machine-learning workflow in Nelson.</short_description>
+  <description>
+    <p>The <b>scikit-learn</b> toolbox requires a Python environment with
+    scikit-learn installed. Check it and install it if needed:</p>
+    <p><b>sklearn.isavailable()</b> returns true when everything is ready;
+    <b>sklearn.install()</b> installs scikit-learn with pip into the interpreter
+    reported by <b>pyenv</b>.</p>
+    <p><b>A complete classification workflow.</b> Load a dataset, split it, train
+    a model, and evaluate it:</p>
+    <p>Every estimator is created with a wrapper that mirrors the scikit-learn
+    class name, trained with <b>fit</b>, and used with <b>predict</b>. Metrics
+    and dataset loaders are plain function calls.</p>
+    <p><b>Reading results.</b> Fitted attributes are read with dot access, for
+    example <b>model.coef_</b>, <b>model.classes_</b> or
+    <b>model.feature_importances_</b>. Hyper-parameters are changed with dot
+    assignment, for example <b>model.C = 10</b>, or with
+    <b>set_params(model, 'C', 10)</b>.</p>
+    <p>See <b>sklearn.Estimator</b> for the full list of estimator methods and
+    the data conversion rules used between Nelson and Python.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description>Iris classification</example_item_description>
+      <example_item_data><![CDATA[d = sklearn.datasets.load_iris();
+[Xtr, Xte, ytr, yte] = sklearn.model_selection.train_test_split(d.data, d.target, 'test_size', 0.3, 'random_state', 0);
+model = sklearn.svm.SVC('C', 1, 'kernel', 'rbf');
+fit(model, Xtr, ytr);
+yhat = predict(model, Xte);
+accuracy = sklearn.metrics.accuracy_score(yte, yhat)]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}Estimator">sklearn.Estimator</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}isavailable">sklearn.isavailable</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>initial version</history_description>
+    </history_item>
+  </history>
+  <authors>
+    <author_item>Allan CORNET</author_item>
+  </authors>
+</xmldoc>

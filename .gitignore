@@ -1,0 +1,37 @@
+# Generated at build time by builder.m (do not commit) ------------------------
+loader.m
+module-lock.json
+
+# Generated estimator/function wrappers (tools/generate.py) -------------------
+/functions/+sklearn/+*/
+!/functions/+sklearn/+internal/
+!/functions/+sklearn/+internal/**
+
+# Generated per-module help pages (tools/generate.py) -------------------------
+/help/en_US/xml/*/
+/help/fr_FR/xml/*/
+/tools/generated_manifest.json
+
+# Built help archives ---------------------------------------------------------
+help/en_US/org.nelson.modules.*.help.*
+help/fr_FR/org.nelson.modules.*.help.*
+help/*.nhz
+
+# Packaging output ------------------------------------------------------------
+dist/
+
+# Python caches ---------------------------------------------------------------
+__pycache__/
+*.pyc
+
+# Misc ------------------------------------------------------------------------
+*.joblib
+*.nh5
+
+# Editor / OS ------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*~
+*.orig
+.vscode/
+.idea/

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>sklearn.Estimator</keyword>
+  <short_description>Nelson wrapper around a scikit-learn estimator.</short_description>
+  <syntax>
+    <syntax_item>model = sklearn.Estimator(path)</syntax_item>
+    <syntax_item>model = sklearn.Estimator(path, name1, value1, ...)</syntax_item>
+    <syntax_item>model = sklearn.Estimator(pyObject)</syntax_item>
+  </syntax>
+  <param_input>
+    <param_input_item>
+      <param_name>path</param_name>
+      <param_description>a character vector or string scalar: the full dotted path of the scikit-learn class, e.g. 'sklearn.linear_model.Ridge'.</param_description>
+    </param_input_item>
+    <param_input_item>
+      <param_name>name, value</param_name>
+      <param_description>hyper-parameter name/value pairs, as in scikit-learn.</param_description>
+    </param_input_item>
+    <param_input_item>
+      <param_name>pyObject</param_name>
+      <param_description>an existing Python estimator object to wrap.</param_description>
+    </param_input_item>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>model</param_name>
+      <param_description>a sklearn.Estimator handle object.</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>sklearn.Estimator</b> is the handle class that wraps a live
+    scikit-learn estimator. In practice you rarely call it directly: the
+    generated wrappers such as <b>sklearn.linear_model.Ridge(...)</b> return a
+    sklearn.Estimator for you. To build one from an arbitrary dotted path, call
+    <b>sklearn.Estimator('sklearn.linear_model.Ridge', ...)</b> directly.</p>
+    <p>Main methods:</p>
+    <ul>
+      <li><b>fit(model, X, y)</b> / <b>fit(model, X)</b> train in place.</li>
+      <li><b>predict</b>, <b>predict_proba</b>, <b>decision_function</b>,
+      <b>transform</b>, <b>fit_transform</b>, <b>fit_predict</b>,
+      <b>inverse_transform</b>, <b>score</b>, <b>score_samples</b> the usual
+      estimator methods.</li>
+      <li><b>get_params(model)</b> / <b>set_params(model, name, value, ...)</b>
+      read or update hyper-parameters.</li>
+      <li><b>attributes(model)</b>, <b>methods(model)</b>, <b>isfitted(model)</b>
+       introspection.</li>
+      <li><b>split(cvSplitter, X)</b> for cross-validation splitters, a struct
+      array of 1-based index sets with fields <b>train</b> and <b>test</b>.</li>
+      <li><b>invoke(model, 'methodName', args...)</b> call any estimator
+      method not listed above.</li>
+      <li><b>clone(model)</b> an unfitted clone.</li>
+    </ul>
+    <p>Fitted attributes are read with dot access (<b>model.coef_</b>) and
+    hyper-parameters are assigned with dot assignment
+    (<b>model.alpha = 0.5</b>). A sklearn.Estimator can be persisted with the
+    native Nelson <b>save</b>/<b>load</b> or with <b>sklearn.save</b>/<b>sklearn.load</b>.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[X = [1 2; 3 4; 5 6; 7 8];
+y = [1; 2; 3; 4];
+model = sklearn.linear_model.LinearRegression();
+fit(model, X, y);
+yhat = predict(model, [9 10])
+coefficients = model.coef_]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}call">sklearn.call</link>
+    </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}save">sklearn.save</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>initial version</history_description>
+    </history_item>
+  </history>
+  <authors>
+    <author_item>Allan CORNET</author_item>
+  </authors>
+</xmldoc>

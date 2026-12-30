@@ -2,6 +2,14 @@
 
 All notable changes to the scikit-learn toolbox for Nelson are documented here.
 
+## [Unreleased]
+
+### Fixed
+
+- Nelson 2.0: a virtual environment selected with `pyenv` is now used at run
+  time, so the packages installed by `sklearn.install()` are found. Nelson 2.1.0
+  and later need no workaround.
+
 ## [1.1.1] - 2026-12-30
 
 ### Added

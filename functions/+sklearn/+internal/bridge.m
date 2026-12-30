@@ -23,6 +23,10 @@ function b = bridge()
     pyrun("import sys as __nelson_sys__");
     pyrun("if __nelson_dir__ not in __nelson_sys__.path: __nelson_sys__.path.insert(0, __nelson_dir__)", ...
       '__nelson_dir__', pyDir);
+    % Nelson 2.0 runs the base Python even when pyenv selects a virtual environment.
+    if verLessThan('nelson', '2.1.0')
+      sklearn.internal.add_venv_packages(executable);
+    end
     % Packages installed in the user folder by sklearn.install() come first.
     [userDir, isLocal] = sklearn.internal.user_packages();
     if isLocal

@@ -23,6 +23,12 @@ function b = bridge()
     pyrun("import sys as __nelson_sys__");
     pyrun("if __nelson_dir__ not in __nelson_sys__.path: __nelson_sys__.path.insert(0, __nelson_dir__)", ...
       '__nelson_dir__', pyDir);
+    % Packages installed in the user folder by sklearn.install() come first.
+    [userDir, isLocal] = sklearn.internal.user_packages();
+    if isLocal
+      pyrun("if __nelson_user__ not in __nelson_sys__.path: __nelson_sys__.path.insert(0, __nelson_user__)", ...
+        '__nelson_user__', userDir);
+    end
   catch ex
     error('sklearn:PythonNotFound', '%s', [_('Python could not be started. Check the environment selected with pyenv:'), char(10), ...
       '  ', executable, char(10), ex.message]);
@@ -31,11 +37,15 @@ function b = bridge()
     pyrun("import importlib as __nelson_il__; import nelson_sklearn_bridge as __nelson_skl__; __nelson_skl__ = __nelson_il__.reload(__nelson_skl__)");
     cached = pyrun("__nelson_skl_mod__ = __nelson_skl__", "__nelson_skl_mod__");
   catch ex
+    % Without pip, the advice to run sklearn.install() would lead nowhere.
+    sklearn.internal.check_pip(executable);
+    % Keep the Python error itself, not the whole traceback.
+    lines = strsplit(strtrim(ex.message), char(10));
     msg = [_('scikit-learn (and numpy) must be installed in the Python environment.'), char(10), ...
       _('Install it from Nelson with:'), char(10), '  sklearn.install()', char(10), ...
       _('or manually with:'), char(10), ...
       '  "', executable, '" -m pip install scikit-learn', char(10), ...
-      ex.message];
+      strtrim(lines{end})];
     error('sklearn:NotAvailable', '%s', msg);
   end
   try

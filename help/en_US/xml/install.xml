@@ -21,7 +21,7 @@
     </param_output_item>
   </param_output>
   <description>
-    <p><b>sklearn.install</b> installs (or upgrades) scikit-learn and its dependencies with pip, using the interpreter reported by <b>pyenv</b>. Restart Nelson if scikit-learn was already imported.</p>
+    <p><b>sklearn.install</b> installs (or upgrades) scikit-learn, its dependencies and pandas with pip, using the interpreter reported by <b>pyenv</b>. When that Python cannot be written to, the packages go to a folder of your own, under the Nelson preferences folder; <b>sklearn.remove_local_packages</b> deletes it. Restart Nelson if scikit-learn was already imported.</p>
   </description>
   <used_function />
   <bibliography />

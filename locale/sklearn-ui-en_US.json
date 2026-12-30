@@ -4,7 +4,6 @@
   "Python could not be started. Check the environment selected with pyenv:": "",
   "Then build the toolbox again.": "",
   "'%s' has no attribute or parameter '%s'. It may require fitting first.": "",
-  "(add --user if you lack write access, or activate the right virtual environment first).": "",
   "Automatic installation of scikit-learn failed.": "",
   "Building '%s' dependencies.\n": "",
   "Building '%s' loader.\n": "",
@@ -22,8 +21,16 @@
   "or manually with:": "",
   "scikit-learn (and numpy) must be installed in the Python environment.": "",
   "scikit-learn installed. Restart Nelson if it was already imported.": "",
-  "scikit-learn is required to build the toolbox and could not be installed automatically.": "",
-  "scikit-learn is still not importable after installation. Check the Python environment (pyenv).": "",
   "scikit-learn not found in the Python environment; installing it with pip ...\n": "",
-  "scikit-learn wrappers were generated for %s but %s is installed.": ""
+  "scikit-learn wrappers were generated for %s but %s is installed.": "",
+  "Installing scikit-learn into your own folder (this can take a few minutes) ...": "",
+  "There is no local Python package to remove.": "",
+  "Could not remove the folder. Restart Nelson and try again.": "",
+  "Removed: ": "",
+  "scikit-learn is already installed in: ": "",
+  "scikit-learn is in use. Restart Nelson, then run this command before using the toolbox.": "",
+  "scikit-learn cannot be installed: this Python has no pip.": "",
+  "Install Python from https://www.python.org (pip is included), then select it from Nelson with:": "",
+  "Install Python from https://www.python.org or with Homebrew, then select it from Nelson with:": "",
+  "Install pip with your package manager (on Debian or Ubuntu: sudo apt install python3-pip).": ""
 }

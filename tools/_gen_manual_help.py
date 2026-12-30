@@ -100,7 +100,7 @@ page("sklearn.install", "Install scikit-learn in the Python environment.",
      ["sklearn.install()", "sklearn.install(pipFlag, ...)"],
      [("pipFlag", "optional extra flags forwarded to pip, e.g. '--upgrade'.")],
      "none", "installs or upgrades scikit-learn with pip.",
-     ["<b>sklearn.install</b> installs (or upgrades) scikit-learn and its dependencies with pip, using the interpreter reported by <b>pyenv</b>. Restart Nelson if scikit-learn was already imported."],
+     ["<b>sklearn.install</b> installs (or upgrades) scikit-learn, its dependencies and pandas with pip, using the interpreter reported by <b>pyenv</b>. When that Python cannot be written to, the packages go to a folder of your own, under the Nelson preferences folder; <b>sklearn.remove_local_packages</b> deletes it. Restart Nelson if scikit-learn was already imported."],
      "% sklearn.install()",
      [("${sklearn}isavailable", "sklearn.isavailable")],
      "install.xml")
@@ -158,6 +158,14 @@ page("sklearn.docstring", "Return the scikit-learn docstring of an object.",
      "s = sklearn.docstring('sklearn.svm.SVC')",
      [("${sklearn}catalog", "sklearn.catalog"), ("${sklearn}info", "sklearn.info")],
      "docstring.xml")
+
+page("sklearn.remove_local_packages", "Delete the Python packages installed in your own folder.",
+     ["sklearn.remove_local_packages()"], [],
+     "none", "deletes the folder filled by sklearn.install().",
+     ["<b>sklearn.remove_local_packages</b> deletes the packages that <b>sklearn.install</b> put in your own folder. The Python environment is not touched. Restart Nelson first if scikit-learn was already imported."],
+     "% sklearn.remove_local_packages()",
+     [("${sklearn}install", "sklearn.install")],
+     "remove_local_packages.xml")
 
 page("sklearn.rebuild", "Regenerate the wrappers for the installed scikit-learn.",
      ["sklearn.rebuild()"], [],

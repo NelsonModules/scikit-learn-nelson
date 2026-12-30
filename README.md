@@ -34,15 +34,32 @@ This module is released under the LGPL-3.0-or-later license.
   importable you get a clear `sklearn:NotAvailable` error telling you to run
   `sklearn.install()`. Loading never installs anything by itself.
 
+### No write access to Python
+
+When Python sits under `Program Files`, or is the system Python of Linux or
+macOS, `sklearn.install()` installs scikit-learn, its dependencies and pandas into a
+folder of your own (under `prefdir()`, about 330 MB). No administrator rights
+are needed, and the Python environment is not modified. It needs `pip`.
+`sklearn.remove_local_packages()` deletes that folder.
+
 Check and install manually from Nelson at any time:
 
 ```matlab
 sklearn.isavailable()   % true when ready
-sklearn.install()       % installs scikit-learn (and its dependencies) with pip
+sklearn.install()       % installs scikit-learn, its dependencies and pandas with pip
 sklearn.info()          % versions and diagnostics
 ```
 
 ## Install the module
+
+From the Nelson package registry, then install scikit-learn if needed:
+
+```matlab
+nmm('install', 'sklearn', '1.1.1')
+sklearn.install()
+```
+
+Or from the Git repository:
 
 ```matlab
 nmm('install', 'https://github.com/NelsonModules/scikit-learn-nelson#main')

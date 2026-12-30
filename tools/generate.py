@@ -25,7 +25,12 @@ import inspect
 import json
 import os
 import re
+import sys
 from xml.sax.saxutils import escape
+
+# scikit-learn may live in the user folder filled by sklearn.install().
+if "--site" in sys.argv:
+    sys.path.insert(0, sys.argv[sys.argv.index("--site") + 1])
 
 import sklearn
 from sklearn.base import BaseEstimator

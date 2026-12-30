@@ -16,6 +16,9 @@ function doctor()
   fprintf('  scipy        : %s\n', s.scipy_version);
   fprintf('  python       : %s (%s)\n', s.python_version, s.python_executable);
   fprintf('  wrappers     : %d estimators, %d functions\n', s.n_estimators, s.n_functions);
+  if ~isempty(s.local_packages)
+    fprintf('  packages     : %s\n', s.local_packages);
+  end
   if ~s.available
     fprintf('  problem      : %s\n', s.problem);
     return

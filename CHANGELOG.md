@@ -2,6 +2,24 @@
 
 All notable changes to the scikit-learn toolbox for Nelson are documented here.
 
+## [1.1.1] - 2026-12-30
+
+### Added
+
+- `sklearn.remove_local_packages()`.
+- `sklearn.install()` also installs pandas, used by `set_output` and DataFrame
+  inputs.
+
+### Changed
+
+- When the Python environment cannot be written to, `sklearn.install()` puts
+  scikit-learn and its dependencies in a folder of the user, without
+  administrator rights.
+
+### Fixed
+
+- `module.json`: authors and repository are now carried into the registry entry.
+
 ## [1.1.0] - 2026-12-29
 
 ### Added

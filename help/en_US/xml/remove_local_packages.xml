@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xmldoc>
+  <copyright>SAME AS NELSON SOFTWARE</copyright>
+  <language>en_US</language>
+  <keyword>sklearn.remove_local_packages</keyword>
+  <short_description>Delete the Python packages installed in your own folder.</short_description>
+  <syntax>
+    <syntax_item>sklearn.remove_local_packages()</syntax_item>
+  </syntax>
+  <param_input>
+  </param_input>
+  <param_output>
+    <param_output_item>
+      <param_name>none</param_name>
+      <param_description>deletes the folder filled by sklearn.install().</param_description>
+    </param_output_item>
+  </param_output>
+  <description>
+    <p><b>sklearn.remove_local_packages</b> deletes the packages that <b>sklearn.install</b> put in your own folder. The Python environment is not touched. Restart Nelson first if scikit-learn was already imported.</p>
+  </description>
+  <used_function />
+  <bibliography />
+  <examples>
+    <example_item>
+      <example_item_type>nelson</example_item_type>
+      <example_item_description />
+      <example_item_data><![CDATA[% sklearn.remove_local_packages()]]></example_item_data>
+    </example_item>
+  </examples>
+  <see_also>
+    <see_also_item>
+      <link linkend="${sklearn}install">sklearn.install</link>
+    </see_also_item>
+  </see_also>
+  <history>
+    <history_item>
+      <history_version>1.0.0</history_version>
+      <history_description>initial version</history_description>
+    </history_item>
+  </history>
+  <authors><author_item>Allan CORNET</author_item></authors>
+</xmldoc>

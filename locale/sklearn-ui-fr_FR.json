@@ -4,7 +4,6 @@
   "Python could not be started. Check the environment selected with pyenv:": "Python n'a pas pu être démarré. Vérifiez l'environnement sélectionné avec pyenv :",
   "Then build the toolbox again.": "Puis reconstruisez la toolbox.",
   "'%s' has no attribute or parameter '%s'. It may require fitting first.": "'%s' n'a pas d'attribut ou de paramètre '%s'. Un ajustement (fit) est peut-être requis au préalable.",
-  "(add --user if you lack write access, or activate the right virtual environment first).": "(ajoutez --user si vous n'avez pas les droits d'écriture, ou activez d'abord le bon environnement virtuel).",
   "Automatic installation of scikit-learn failed.": "L'installation automatique de scikit-learn a échoué.",
   "Building '%s' dependencies.\n": "Construction des dépendances de '%s'.\n",
   "Building '%s' loader.\n": "Construction du chargeur de '%s'.\n",
@@ -22,8 +21,16 @@
   "or manually with:": "ou manuellement avec :",
   "scikit-learn (and numpy) must be installed in the Python environment.": "scikit-learn (et numpy) doivent être installés dans l'environnement Python.",
   "scikit-learn installed. Restart Nelson if it was already imported.": "scikit-learn installé. Redémarrez Nelson s'il était déjà importé.",
-  "scikit-learn is required to build the toolbox and could not be installed automatically.": "scikit-learn est requis pour construire la toolbox et n'a pas pu être installé automatiquement.",
-  "scikit-learn is still not importable after installation. Check the Python environment (pyenv).": "scikit-learn reste non importable après l'installation. Vérifiez l'environnement Python (pyenv).",
   "scikit-learn not found in the Python environment; installing it with pip ...\n": "scikit-learn introuvable dans l'environnement Python ; installation avec pip ...\n",
-  "scikit-learn wrappers were generated for %s but %s is installed.": "Les wrappers scikit-learn ont été générés pour %s mais %s est installé."
+  "scikit-learn wrappers were generated for %s but %s is installed.": "Les wrappers scikit-learn ont été générés pour %s mais %s est installé.",
+  "Installing scikit-learn into your own folder (this can take a few minutes) ...": "Installation de scikit-learn dans votre dossier personnel (cela peut prendre quelques minutes) ...",
+  "There is no local Python package to remove.": "Aucun paquet Python local à supprimer.",
+  "Could not remove the folder. Restart Nelson and try again.": "Impossible de supprimer le dossier. Redémarrez Nelson et recommencez.",
+  "Removed: ": "Supprimé : ",
+  "scikit-learn is already installed in: ": "scikit-learn est déjà installé dans : ",
+  "scikit-learn is in use. Restart Nelson, then run this command before using the toolbox.": "scikit-learn est en cours d'utilisation. Redémarrez Nelson, puis lancez cette commande avant d'utiliser la toolbox.",
+  "scikit-learn cannot be installed: this Python has no pip.": "Impossible d'installer scikit-learn : ce Python n'a pas pip.",
+  "Install Python from https://www.python.org (pip is included), then select it from Nelson with:": "Installez Python depuis https://www.python.org (pip est inclus), puis sélectionnez-le depuis Nelson avec :",
+  "Install Python from https://www.python.org or with Homebrew, then select it from Nelson with:": "Installez Python depuis https://www.python.org ou avec Homebrew, puis sélectionnez-le depuis Nelson avec :",
+  "Install pip with your package manager (on Debian or Ubuntu: sudo apt install python3-pip).": "Installez pip avec le gestionnaire de paquets (sous Debian ou Ubuntu : sudo apt install python3-pip)."
 }

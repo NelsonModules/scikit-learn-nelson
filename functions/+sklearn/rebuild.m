@@ -15,6 +15,10 @@ function rebuild()
   genScript = [moduleRoot, '/tools/generate.py'];
   executable = sklearn.internal.python_executable();
   cmd = ['"', executable, '" "', genScript, '"'];
+  [userDir, isLocal] = sklearn.internal.user_packages();
+  if isLocal
+    cmd = [cmd, ' --site "', userDir, '"'];
+  end
   disp(_('Regenerating scikit-learn wrappers ...'));
   [status, msg] = system(cmd);
   if status ~= 0

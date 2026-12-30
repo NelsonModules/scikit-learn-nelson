@@ -21,8 +21,9 @@
     </param_output_item>
   </param_output>
   <description>
-    <p><b>sklearn.install</b> installe ou met à jour scikit-learn et ses dépendances avec pip, dans le Python choisi avec <b>pyenv</b>.</p>
-    <p>Si scikit-learn était déjà chargé, redémarrez Nelson.</p>
+    <p><b>sklearn.install</b> installe ou met à jour scikit-learn, ses dépendances et pandas avec pip, dans le Python choisi avec <b>pyenv</b>.</p>
+    <p>Si ce Python n'est pas modifiable (Python sous Program Files, Python du système sous Linux ou macOS), les paquets vont dans un dossier personnel, sous le dossier des préférences de Nelson. Aucun droit administrateur n'est nécessaire. Ce dossier occupe environ 330 Mo et ne sert qu'à cette toolbox. <b>sklearn.remove_local_packages</b> le supprime.</p>
+    <p>Si scikit-learn ou numpy était déjà chargé, redémarrez Nelson.</p>
   </description>
   <used_function />
   <bibliography />
@@ -37,11 +38,18 @@
     <see_also_item>
       <link linkend="${sklearn}isavailable">sklearn.isavailable</link>
     </see_also_item>
+    <see_also_item>
+      <link linkend="${sklearn}remove_local_packages">sklearn.remove_local_packages</link>
+    </see_also_item>
   </see_also>
   <history>
     <history_item>
       <history_version>1.0.0</history_version>
       <history_description>version initiale</history_description>
+    </history_item>
+    <history_item>
+      <history_version>1.1.1</history_version>
+      <history_description>installation dans un dossier personnel si Python n'est pas modifiable.</history_description>
     </history_item>
   </history>
   <authors><author_item>Allan CORNET</author_item></authors>

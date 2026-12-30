@@ -45,6 +45,14 @@ function varargout = info()
     s.python_executable = 'not found';
     s.python_version = '';
   end
+  s.local_packages = '';
+  try
+    [userDir, isLocal] = sklearn.internal.user_packages();
+    if isLocal
+      s.local_packages = userDir;
+    end
+  catch
+  end
   manifest = sklearn.internal.manifest();
   s.n_estimators = numel(manifest.estimators);
   s.n_functions = numel(manifest.functions);
@@ -57,6 +65,9 @@ function varargout = info()
     fprintf('  scipy        : %s\n', s.scipy_version);
     fprintf('  python       : %s (%s)\n', s.python_version, s.python_executable);
     fprintf('  wrappers     : %d estimators, %d functions\n', s.n_estimators, s.n_functions);
+    if ~isempty(s.local_packages)
+      fprintf('  packages     : %s\n', s.local_packages);
+    end
     if ~s.available
       fprintf('  problem      : %s\n', s.problem);
     end
